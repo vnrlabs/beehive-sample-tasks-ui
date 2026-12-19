@@ -59,7 +59,11 @@ From this package directory, run:
 
 ```sh
 composer validate --strict --no-check-lock
-composer test
+composer --working-dir=tests/ci test
 ```
 
-The package tests install a clean Laravel host with the required packages and use contract fixtures for optional hooks, Audit UI links and listing contributions. [BRD-14](../../BRD/14-platform-app.md) tracks actual host composition with optional implementations.
+The package tests install a clean Laravel host with the required packages and use contract fixtures for optional hooks, Audit UI links and listing contributions. [BRD-14] tracks actual host composition with optional implementations.
+
+## Standalone CI
+
+Run `composer --working-dir=tests/ci test` with PHP 8.5, Git and Composer. The test fixture fetches the pinned standalone dependencies into a temporary directory. Development aliases exist only in the clean consumer fixture. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.
